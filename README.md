@@ -1,47 +1,33 @@
-# Geraldo Custódio — Website Oficial
+# Geraldo Custódio — Website pessoal
 
-Primeira versão estática, bilingue (português/inglês), responsiva e preparada para GitHub Pages.
+Website pessoal de Geraldo Abril Xavier Custódio, construído em HTML, CSS e JavaScript e publicado através do GitHub Pages.
 
-## Conteúdo
-- `index.html`: website público.
-- `styles.css`: apresentação visual.
-- `script.js`: menu, idioma e carregamento de publicações.
-- `admin.html`: área de gestão que encaminha para o editor autenticado do GitHub.
-- `data/content.json`: dados de publicações.
-- `assets/`: fotografias, ícones e outros ficheiros.
+## Estrutura
+- `index.html` — conteúdo e estrutura das páginas.
+- `styles.css` — identidade visual editorial e adaptação a dispositivos móveis.
+- `script.js` — navegação móvel e carregamento de publicações.
+- `admin.html` — acesso informativo à edição de conteúdos no GitHub.
+- `data/content.json` — publicações visíveis no website.
+- `assets/favicon.svg` — símbolo do website.
 
-## Publicação gratuita no GitHub Pages
-1. Crie um repositório público chamado `geraldo-custodio-oficial` na conta `geraldocustodio045-byte`.
-2. Carregue todos os ficheiros desta pasta para a raiz do repositório.
-3. No repositório, abra Settings → Pages.
-4. Em Build and deployment, seleccione Deploy from a branch.
-5. Escolha `main` e `/ (root)` e guarde.
-6. O endereço esperado será `https://geraldocustodio045-byte.github.io/geraldo-custodio-oficial/`.
+## Publicação
+O repositório deve usar GitHub Pages, branch `main`, pasta `/(root)`.
 
-## Gestão exclusiva
-O controlo de escrita é feito pelas permissões do repositório GitHub. Não há senha de administrador no JavaScript nem uma senha fraca embutida no site. Mantenha o repositório sob controlo da sua conta e não adicione colaboradores que não devam publicar.
+Endereço público: https://geraldocustodio299-ctrl.github.io/geraldo-custodio-oficial/
 
-O link do editor em `admin.html` pressupõe que o repositório tenha o nome `geraldo-custodio-oficial`.
+## Actualização de publicações
+Edite `data/content.json` no GitHub. Cada publicação pode seguir este formato:
 
-## Publicar uma nota
-Edite `data/content.json` no GitHub e acrescente um item ao array `posts`:
 ```json
 {
   "date": "2026-12-18",
-  "title": "Título da publicação",
-  "excerpt": "Resumo curto da publicação.",
+  "title": "Título",
+  "excerpt": "Resumo da publicação.",
   "published": true
 }
 ```
-Guarde com Commit changes. A publicação aparece automaticamente na secção Publicações.
 
-## Antes de lançar
-- Substituir o e-mail provisório `contacto@exemplo.com`.
-- Adicionar fotografias reais autorizadas em `assets/`.
-- Rever a biografia e confirmar os dados institucionais.
-- Acrescentar o URL público final ao campo `url` do Schema.org em `index.html`.
-- Confirmar a versão inglesa de todos os conteúdos.
-- Activar autenticação de dois factores na conta GitHub.
+## Notas
+O website não inventa fotografia, endereço de correio electrónico, prémios ou experiências. O contacto público encaminha actualmente para o perfil GitHub. Para acrescentar retratos e fotografias, devem ser usados ficheiros originais autorizados.
 
-## Limites desta primeira versão
-GitHub Pages aloja apenas ficheiros estáticos. O painel de administração completo com login próprio, editor visual e armazenamento de fotografias exige um serviço backend. Esta versão usa o acesso privado de escrita do GitHub para assegurar que só a conta autorizada consegue publicar alterações, sem custos de alojamento.
+GitHub Pages é um alojamento estático: a área do proprietário encaminha para a edição autenticada do repositório e não é um CMS com autenticação própria.
