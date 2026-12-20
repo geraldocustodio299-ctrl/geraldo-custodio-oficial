@@ -4,5 +4,6 @@ window.CFG = {
   project: '6b253fd3000c21a349dc',
   db: 'site',
   bucket: 'images',
-  col: { posts: 'posts', projects: 'projects', settings: 'site_settings', media: 'media', messages: 'messages' }
+  videos: 'videos',
+  col: { posts: 'posts', projects: 'projects', settings: 'site_settings', media: 'media', messages: 'messages', gallery: 'gallery' }
 };

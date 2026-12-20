@@ -6,9 +6,10 @@
 <form id="login" novalidate><h2>Iniciar sessão</h2>
  <label>E-mail<input id="le" type="email" autocomplete="username" required></label>
  <label>Palavra-passe<input id="lp" type="password" autocomplete="current-password" required></label>
- <button class="b" type="submit">Entrar</button><p role="status" id="ls"></p></form>
+ <button class="b" type="submit">Entrar</button><p role="status" id="ls"></p><p><button class="linkb" type="button" id="forgot">Esqueci a palavra-passe</button></p></form>
+<form id="reset" hidden novalidate><h2>Nova palavra-passe</h2><label>Nova palavra-passe (mínimo 8 caracteres)<input id="np" type="password" autocomplete="new-password"></label><button class="b" type="submit">Guardar</button><p role="status" id="rs"></p></form>
 <div id="panel" hidden>
- <div class="tabs" role="group" aria-label="Áreas"><button data-t="posts">Notas</button><button data-t="projects">Projectos</button><button data-t="settings">Perfil e site</button><button data-t="media">Imagens</button><button data-t="messages">Mensagens</button></div>
+ <div class="tabs" role="group" aria-label="Áreas"><button data-t="posts">Notas</button><button data-t="projects">Projectos</button><button data-t="gallery">Galeria</button><button data-t="settings">Perfil e site</button><button data-t="media">Imagens</button><button data-t="messages">Mensagens</button></div>
  <p role="status" id="msg"></p><div id="views"></div>
 </div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>

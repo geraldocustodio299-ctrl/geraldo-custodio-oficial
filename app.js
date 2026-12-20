@@ -1,9 +1,9 @@
 (function(){
 'use strict';
 var T={
-pt:{nBio:'Biografia',nProj:'Projectos',nNotas:'Notas',nCont:'Contacto',noLink:'Ligação ainda não fornecida.',load:'A carregar…',fNome:'Nome',fMail:'E-mail',fAss:'Assunto',fMsg:'Mensagem',fEnv:'Enviar mensagem',fechar:'Fechar',
+pt:{nBio:'Biografia',nGal:'Galeria',partilhar:'Partilhar',copiado:'Ligação copiada',todos:'Todos',galV:'Fotografias e vídeos ainda não publicados.',nProj:'Projectos',nNotas:'Notas',nCont:'Contacto',noLink:'Ligação ainda não fornecida.',load:'A carregar…',fNome:'Nome',fMail:'E-mail',fAss:'Assunto',fMsg:'Mensagem',fEnv:'Enviar mensagem',fechar:'Fechar',
  priv:'Os dados enviados servem apenas para responder à tua mensagem.',vazio:'Ainda não há notas publicadas.',erroN:'Não foi possível carregar as notas. Tenta mais tarde.',soPT:'Disponível apenas em português.',ok:'Mensagem enviada.',erro:'Não foi possível enviar. Verifica os campos e tenta de novo.',inval:'Preenche todos os campos com um e-mail válido.',foot:'Todos os direitos reservados.'},
-en:{nBio:'Biography',nProj:'Projects',nNotas:'Notes',nCont:'Contact',noLink:'Link not provided yet.',load:'Loading…',fNome:'Name',fMail:'Email',fAss:'Subject',fMsg:'Message',fEnv:'Send message',fechar:'Close',
+en:{nBio:'Biography',nGal:'Gallery',partilhar:'Share',copiado:'Link copied',todos:'All',galV:'Photos and videos not published yet.',nProj:'Projects',nNotas:'Notes',nCont:'Contact',noLink:'Link not provided yet.',load:'Loading…',fNome:'Name',fMail:'Email',fAss:'Subject',fMsg:'Message',fEnv:'Send message',fechar:'Close',
  def:'Young Angolan, born in 2007, from Ndalatando, Cuanza Norte. This is where he documents his path and the projects he takes part in.',
  bio:'Geraldo Abril Xavier Custódio is a young Angolan born in 2007, associated with the city of Ndalatando in Cuanza Norte province. He is in 12th grade at Magistério Nº 1028 Comandante Benedito. His interests include technology, entrepreneurship, communication, project development, web design and linguistics. This space documents his path and presents initiatives he develops or takes part in.',
  iTit:'Interests',i1:'Technology',i2:'Entrepreneurship',i3:'Communication',i4:'Project development',i5:'Web design',i6:'Linguistics',fNom:'Full name',fNasc:'Born',fNac:'Nationality',vNac:'Angolan',fOrig:'Origin',fForm:'Education',vForm:'12th grade, Magistério Nº 1028 Comandante Benedito',priv2:'Privacy',c1:'Student community',c2:'Content and music',c3:'Education',todoBio:'Timeline and photo: not provided yet. The owner completes them in the admin panel.',
@@ -18,15 +18,15 @@ if(ready){client=new Appwrite.Client().setEndpoint(CFG.endpoint).setProject(CFG.
 function t(k){return (lang==='en'&&T.en[k])||T.pt[k]||''}
 function trEl(e){var k=e.dataset.i;if(e.dataset.pt==null)e.dataset.pt=e.textContent;e.textContent=(lang==='en'&&T.en[k])||T.pt[k]||e.dataset.pt}
 function tr(root){if(root.dataset&&root.dataset.i)trEl(root);root.querySelectorAll('[data-i]').forEach(trEl)}
-var saved={};['#ints','#plist'].forEach(function(s){saved[s]=$(s).innerHTML});
+var saved={};['#ints','#plist','#gal'].forEach(function(s){saved[s]=$(s).innerHTML});
 function back(s){var e=$(s);e.innerHTML=saved[s];tr(e)}
 function el(tag,txt,cls){var e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
-function fileUrl(id){return CFG.endpoint+'/storage/buckets/'+CFG.bucket+'/files/'+encodeURIComponent(id)+'/view?project='+CFG.project}
+function fileUrl(id,b){return CFG.endpoint+'/storage/buckets/'+(b||CFG.bucket)+'/files/'+encodeURIComponent(id)+'/view?project='+CFG.project}
 function safe(u){return /^https?:\/\//i.test(u||'')}
 function apply(){
  document.documentElement.lang=lang==='pt'?'pt-PT':'en';tr(document);
  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
- loadPosts();loadSettings();loadProjects();
+ loadPosts();loadSettings();loadProjects();loadGallery();
 }
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}apply()}});
 function loadPosts(){
@@ -41,8 +41,13 @@ function loadPosts(){
    a.appendChild(el('p',(d.publishedAt||'').slice(0,10)+(d.category?', '+d.category:''),'st'));a.appendChild(el('p',d.summary||''));box.appendChild(a)})})
  .catch(function(){box.textContent=t('erroN')});
 }
-function openPost(d){$('#dt').textContent=d.title;var b=$('#db');b.textContent='';String(d.body||'').split(/\n{2,}/).forEach(function(p){b.appendChild(el('p',p))});$('#dlg').showModal()}
+function openPost(d){if($('#dlg').open)return;try{history.replaceState(null,'','#nota-'+d.slug)}catch(e){}$('#dt').textContent=d.title;$('#sh').textContent=t('partilhar');var b=$('#db');b.textContent='';String(d.body||'').split(/\n{2,}/).forEach(function(p){b.appendChild(el('p',p))});$('#dlg').showModal()}
 $('#dc').onclick=function(){$('#dlg').close()};
+$('#dlg').addEventListener('close',function(){if(/^#nota-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+$('#sh').onclick=function(){var u=location.href,ti=$('#dt').textContent;if(navigator.share){navigator.share({title:ti,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('#sh').textContent=t('copiado')}).catch(function(){})}};
+function fromHash(){var m=/^#nota-([a-z0-9-]+)$/.exec(location.hash);if(!m||!ready||$('#dlg').open)return;
+ db.listDocuments(CFG.db,CFG.col.posts,[Q.equal('slug',[m[1]]),Q.equal('status',['published']),Q.limit(1)]).then(function(r){if(r.documents[0])openPost(r.documents[0])}).catch(function(){})}
+window.addEventListener('hashchange',fromHash);
 function loadSettings(){
  var def=$('.def'),bio=$('p[data-i=bio]'),fig=$('#photo'),tl=$('#tl'),ci=$('#cinfo'),todo=$('.todo');
  function reset(){back('#ints');trEl(def);trEl(bio);fig.hidden=true;tl.hidden=true;tl.textContent='';ci.textContent='';todo.hidden=false}
@@ -74,11 +79,38 @@ function loadProjects(){
    a.appendChild(el('p',d.description));box.appendChild(a)});
  }).catch(function(){back('#plist')});
 }
+function ytId(u){var m=/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})(?:[?&#\/]|$)/.exec(u||'');return m?m[1]:''}
+function loadGallery(){
+ var box=$('#gal'),msg=$('#galmsg'),al=$('#albums');if(!ready)return;
+ function none(){al.textContent='';back('#gal');msg.hidden=false}
+ function show(docs,album){box.textContent='';
+  docs.filter(function(d){return !album||d.album===album}).forEach(function(d){var b=el('button','','tile');b.type='button';
+   if(d.kind==='image'&&d.file){var im=el('img');im.src=fileUrl(d.file);im.alt=d.alt||d.caption||'';im.loading='lazy';b.appendChild(im)}
+   else{b.appendChild(el('span','▶','play'));b.setAttribute('aria-label','Vídeo'+(d.caption?': '+d.caption:''))}
+   if(d.caption)b.appendChild(el('span',d.caption,'cap'));
+   b.onclick=function(){lightbox(d)};box.appendChild(b)})}
+ db.listDocuments(CFG.db,CFG.col.gallery,[Q.equal('status',['published']),Q.orderAsc('position'),Q.limit(60)]).then(function(r){
+  if(!r.documents.length){none();return}
+  msg.hidden=true;al.textContent='';
+  var names=[];r.documents.forEach(function(d){if(d.album&&names.indexOf(d.album)<0)names.push(d.album)});
+  if(names.length>=2){[''].concat(names).forEach(function(n){var b=el('button',n||t('todos'));b.type='button';b.setAttribute('aria-pressed',n===''?'true':'false');
+   b.onclick=function(){al.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');show(r.documents,n)};al.appendChild(b)})}
+  show(r.documents,'');
+ }).catch(none);
+}
+function lightbox(d){var c=$('#lbc');c.textContent='';var id=ytId(d.url);
+ if(d.kind==='image'&&d.file){var im=el('img');im.src=fileUrl(d.file);im.alt=d.alt||d.caption||'';c.appendChild(im)}
+ else if(id){var f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id;f.title=d.caption||'Vídeo';f.allow='fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';c.appendChild(f)}
+ else if(d.vfile){var v=el('video');v.controls=true;v.preload='metadata';v.src=fileUrl(d.vfile,CFG.videos);c.appendChild(v)}
+ else if(safe(d.url)){var l=el('a','Abrir vídeo');l.href=d.url;l.target='_blank';l.rel='noopener noreferrer';c.appendChild(l)}
+ $('#lbcap').textContent=d.caption||'';$('#lb').showModal()}
+$('#lbx').onclick=function(){$('#lb').close()};
+$('#lb').addEventListener('close',function(){$('#lbc').textContent=''});
 $('#cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,s=$('#cs'),v=function(n){return f.elements[n].value.trim()};
  if(f.elements.website.value)return;
  if(!v('name')||!v('subject')||!v('message')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){s.textContent=t('inval');return}
  if(!ready){s.textContent=t('erro');return}
  db.createDocument(CFG.db,CFG.col.messages,Appwrite.ID.unique(),{name:v('name'),email:v('email'),subject:v('subject'),message:v('message')})
  .then(function(){s.textContent=t('ok');f.reset()}).catch(function(){s.textContent=t('erro')});});
-apply();
+apply();fromHash();
 })();
