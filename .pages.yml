@@ -1,0 +1,233 @@
+media:
+  - name: images
+    label: "Imagens"
+    input: media/imagens
+    output: media/imagens
+    extensions: [png, jpg, jpeg, webp]
+    rename: safe
+  - name: videos
+    label: "Vídeos"
+    input: media/videos
+    output: media/videos
+    extensions: [mp4, webm]
+    rename: safe
+
+content:
+  - name: posts
+    label: "Notas"
+    type: file
+    path: content/posts.json
+    fields:
+      - name: items
+        label: "Notas"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Título"
+            type: string
+            required: true
+          - name: slug
+            label: "Endereço (opcional)"
+            type: string
+            description: "Deixa vazio para ser criado a partir do título. Só letras minúsculas, números e hífen."
+          - name: summary
+            label: "Resumo"
+            type: text
+          - name: body
+            label: "Conteúdo"
+            type: text
+            required: true
+            description: "Separa os parágrafos com uma linha em branco."
+          - name: category
+            label: "Categoria"
+            type: string
+          - name: cover
+            label: "Imagem de capa"
+            type: image
+          - name: lang
+            label: "Idioma"
+            type: select
+            options:
+              values: [pt, en]
+            default: pt
+            description: "pt = português, en = inglês."
+          - name: status
+            label: "Estado"
+            type: select
+            options:
+              values: [Rascunho, Publicado]
+            default: Rascunho
+            description: "Só «Publicado» aparece no site."
+          - name: publishedAt
+            label: "Data de publicação"
+            type: date
+  - name: projects
+    label: "Projectos"
+    type: file
+    path: content/projects.json
+    fields:
+      - name: items
+        label: "Projectos"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Título"
+            type: string
+            required: true
+          - name: description
+            label: "Descrição"
+            type: text
+            required: true
+          - name: category
+            label: "Categoria"
+            type: string
+          - name: pstate
+            label: "Estado do projecto"
+            type: string
+            description: "Só preenche se estiver confirmado (por exemplo: em desenvolvimento)."
+          - name: url
+            label: "Ligação externa"
+            type: string
+            description: "Tem de começar por https://"
+          - name: cover
+            label: "Imagem"
+            type: image
+          - name: position
+            label: "Ordem"
+            type: number
+            description: "1 aparece primeiro."
+          - name: lang
+            label: "Idioma"
+            type: select
+            options:
+              values: [pt, en]
+            default: pt
+            description: "pt = português, en = inglês."
+          - name: status
+            label: "Publicação"
+            type: select
+            options:
+              values: [Rascunho, Publicado]
+            default: Rascunho
+            description: "Só «Publicado» aparece no site."
+  - name: gallery
+    label: "Galeria"
+    type: file
+    path: content/gallery.json
+    fields:
+      - name: items
+        label: "Galeria"
+        type: object
+        list: true
+        fields:
+          - name: kind
+            label: "Tipo"
+            type: select
+            options:
+              values: [Fotografia, Vídeo]
+            default: Fotografia
+          - name: caption
+            label: "Legenda"
+            type: string
+          - name: album
+            label: "Álbum (opcional)"
+            type: string
+            description: "Com 2 ou mais álbuns, o site mostra filtros."
+          - name: file
+            label: "Fotografia"
+            type: image
+          - name: alt
+            label: "Texto alternativo da fotografia"
+            type: string
+            description: "Obrigatório nas fotografias: descreve o que se vê."
+          - name: url
+            label: "Vídeo: ligação do YouTube"
+            type: string
+            description: "Tem de começar por https://"
+          - name: vfile
+            label: "Ou ficheiro de vídeo (MP4 ou WebM)"
+            type: file
+            options:
+              media: videos
+            description: "Ficheiros grandes: usa o YouTube."
+          - name: position
+            label: "Ordem"
+            type: number
+          - name: status
+            label: "Publicação"
+            type: select
+            options:
+              values: [Rascunho, Publicado]
+            default: Rascunho
+            description: "Só «Publicado» aparece no site."
+  - name: settings
+    label: "Perfil e site"
+    type: file
+    path: content/settings.json
+    fields:
+      - name: pt
+        label: "Português"
+        type: object
+        fields:
+          - name: def
+            label: "Definição curta (início)"
+            type: text
+          - name: bio
+            label: "Biografia longa"
+            type: text
+            description: "Parágrafos separados por linha em branco."
+          - name: interests
+            label: "Interesses"
+            type: text
+            description: "Um por linha."
+          - name: timeline
+            label: "Cronologia"
+            type: text
+            description: "Uma por linha: ano|texto. Só datas confirmadas."
+          - name: photo
+            label: "Fotografia"
+            type: image
+          - name: photoAlt
+            label: "Texto alternativo da fotografia"
+            type: string
+          - name: email
+            label: "E-mail público (opcional)"
+            type: string
+          - name: social
+            label: "Ligações sociais"
+            type: text
+            description: "Uma por linha: nome|https://…"
+      - name: en
+        label: "English"
+        type: object
+        fields:
+          - name: def
+            label: "Definição curta (início)"
+            type: text
+          - name: bio
+            label: "Biografia longa"
+            type: text
+            description: "Parágrafos separados por linha em branco."
+          - name: interests
+            label: "Interesses"
+            type: text
+            description: "Um por linha."
+          - name: timeline
+            label: "Cronologia"
+            type: text
+            description: "Uma por linha: ano|texto. Só datas confirmadas."
+          - name: photo
+            label: "Fotografia"
+            type: image
+          - name: photoAlt
+            label: "Texto alternativo da fotografia"
+            type: string
+          - name: email
+            label: "E-mail público (opcional)"
+            type: string
+          - name: social
+            label: "Ligações sociais"
+            type: text
+            description: "Uma por linha: nome|https://…"
