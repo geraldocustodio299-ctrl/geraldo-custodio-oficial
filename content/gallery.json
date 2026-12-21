@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "kind": "Fotografia",
+      "file": "media/imagens/1792779597047.jpg",
+      "alt": "Geraldo Custódio numa das Assembleias das testemunhas de Jeová",
+      "position": 5,
+      "status": "Publicado"
+    },
+    {
+      "kind": "Fotografia",
+      "status": "Rascunho"
+    }
+  ]
+}
